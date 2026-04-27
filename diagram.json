@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "author": "Domus",
+  "editor": "wokwi",
+  "parts": [
+
+    { "type": "wokwi-arduino-mega", 	"id": "mega", 			"top": 500, "left": 800, 	"attrs": {} },
+
+    { "type": "wokwi-ds1307", 			"id": "rtc", 			"top": 0, 	"left": 0,   	"attrs": {} },
+	{ "type": "wokwi-ssd1306",        	"id": "oled",           "top": 0,   "left": 150,   	"attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-membrane-keypad",	"id": "keypad",         "top": 0, 	"left": 300,   	"attrs": { "layout": "4x4" } },
+	
+	{ "type": "wokwi-pushbutton",     	"id": "btnBell",        "top": 0,   "left": 800, 	"attrs": { "color": "yellow" } },
+    { "type": "wokwi-buzzer",         	"id": "buzzer",         "top": 0,   "left": 900, 	"attrs": { "volume": "0.5"   } },
+
+    { "type": "wokwi-rgb-led",        	"id": "ledSalon",       "top": 0,   "left": 1500, 	"attrs": { "common": "cathode" } },
+    { "type": "wokwi-pushbutton",     	"id": "btnLightSalon",  "top": 0,  	"left": 1800, 	"attrs": { "color": "green"  } },
+    { "type": "wokwi-stepper-motor",  	"id": "shutterSalon",   "top": 130, "left": 1500, 	"attrs": { "steps": "64"     } },
+    { "type": "wokwi-pushbutton",     	"id": "btnOpenSalon",   "top": 130, "left": 1800, 	"attrs": { "color": "blue"   } },
+    { "type": "wokwi-pushbutton",     	"id": "btnCloseSalon",  "top": 180, "left": 1800, 	"attrs": { "color": "red"    } },
+	
+    { "type": "wokwi-rgb-led",        	"id": "ledChambre",     "top": 700, "left": 1500, 	"attrs": { "common": "cathode" } },
+    { "type": "wokwi-pushbutton",     	"id": "btnLightChambre","top": 700, "left": 1800, 	"attrs": { "color": "green"  } },
+	{ "type": "wokwi-stepper-motor",  	"id": "shutterChambre", "top": 830, "left": 1500, 	"attrs": { "steps": "64"     } },
+    { "type": "wokwi-pushbutton",     	"id": "btnOpenChambre", "top": 830, "left": 1800, 	"attrs": { "color": "blue"   } },
+    { "type": "wokwi-pushbutton",     	"id": "btnCloseChambre","top": 880, "left": 1800, 	"attrs": { "color": "red"    } },
+
+
+    { "type": "wokwi-dht22",          	"id": "dht",            "top": 800, "left": 0,   "attrs": { "humidity": "50", "temperature": "22" } },
+    { "type": "wokwi-relay-module",   	"id": "relay",          "top": 950, "left": 0,   "attrs": { "transistor": "npn" } },
+    { "type": "wokwi-led",            	"id": "bulb",           "top": 950, "left": 150, "attrs": { "color": "orange" } },
+    { "type": "wokwi-vcc",            	"id": "vccBulb",        "top": 900, "left": 150, "attrs": {} },
+    { "type": "wokwi-gnd",            	"id": "gndBulb",        "top": 990, "left": 150, "attrs": {} },
+    { "type": "wokwi-led",            	"id": "ledVMC",         "top": 800, "left": 150,   "attrs": { "color": "cyan"   } }
+  ],
+
+  "connections": [
+
+    ["mega:20",    "oled:SDA",  "blue",  []],
+    ["mega:21",    "oled:SCL",  "green", []],
+    ["mega:5V",    "oled:VCC",  "red",   []],
+    ["mega:GND.1", "oled:GND",  "black", []],
+
+    ["mega:45",    "keypad:R1", "brown",  []],
+    ["mega:46",    "keypad:R2", "red",    []],
+    ["mega:47",    "keypad:R3", "orange", []],
+    ["mega:48",    "keypad:R4", "yellow", []],
+    ["mega:49",    "keypad:C1", "green",  []],
+    ["mega:50",    "keypad:C2", "blue",   []],
+    ["mega:51",    "keypad:C3", "purple", []],
+    ["mega:52",    "keypad:C4", "gray",   []],
+	
+	["mega:20",   	"rtc:SDA", "blue",  []],
+	["mega:21", 	"rtc:SCL", "green", []],
+	["mega:5V", 	"rtc:VCC", "red",   []],
+	["mega:GND.15", "rtc:GND", "black", []],
+
+    ["mega:13",    "ledSalon:R",   "red",   []],
+    ["mega:12",    "ledSalon:G",   "green", []],
+    ["mega:11",    "ledSalon:B",   "blue",  []],
+    ["mega:GND.2", "ledSalon:COM", "black", []],
+
+    ["mega:22",    "btnLightSalon:1.l",  "green", []],
+    ["mega:GND.3", "btnLightSalon:2.l",  "black", []],
+    ["mega:23",    "btnOpenSalon:1.l",   "blue",  []],
+    ["mega:GND.4", "btnOpenSalon:2.l",   "black", []],
+    ["mega:24",    "btnCloseSalon:1.l",  "red",   []],
+    ["mega:GND.5", "btnCloseSalon:2.l",  "black", []],
+
+    ["mega:25",    "shutterSalon:A+", "orange", []],
+    ["mega:26",    "shutterSalon:A-", "yellow", []],
+    ["mega:27",    "shutterSalon:B+", "green",  []],
+    ["mega:28",    "shutterSalon:B-", "blue",   []],
+
+    ["mega:10",    "ledChambre:R",   "red",   []],
+    ["mega:9",     "ledChambre:G",   "green", []],
+    ["mega:8",     "ledChambre:B",   "blue",  []],
+    ["mega:GND.6", "ledChambre:COM", "black", []],
+
+    ["mega:29",    "btnLightChambre:1.l",  "green", []],
+    ["mega:GND.7", "btnLightChambre:2.l",  "black", []],
+    ["mega:30",    "btnOpenChambre:1.l",   "blue",  []],
+    ["mega:GND.8", "btnOpenChambre:2.l",   "black", []],
+    ["mega:31",    "btnCloseChambre:1.l",  "red",   []],
+    ["mega:GND.9", "btnCloseChambre:2.l",  "black", []],
+
+    ["mega:32",    "shutterChambre:A+", "orange", []],
+    ["mega:33",    "shutterChambre:A-", "yellow", []],
+    ["mega:34",    "shutterChambre:B+", "green",  []],
+    ["mega:35",    "shutterChambre:B-", "blue",   []],
+
+    ["mega:2",      "btnBell:1.l",  "yellow", []],
+    ["mega:GND.10", "btnBell:2.l",  "black",  []],
+
+    ["mega:6",      "buzzer:1",  "purple", []],
+    ["mega:GND.11", "buzzer:2",  "black",  []],
+
+    ["mega:36",     "dht:SDA",   "green", []],
+    ["mega:5V",     "dht:VCC",   "red",   []],
+    ["mega:GND.12", "dht:GND",   "black", []],
+
+    ["mega:40",     "relay:IN",  "orange", []],
+    ["mega:5V",     "relay:VCC", "red",    []],
+    ["mega:GND.13", "relay:GND", "black",  []],
+
+    ["vccBulb:VCC", "bulb:A",    "red",   []],
+    ["relay:NO",    "bulb:K",    "white", []],
+    ["relay:COM",   "gndBulb:GND", "black", []],
+
+    ["mega:37",     "ledVMC:A",  "cyan",  []],
+    ["mega:GND.14", "ledVMC:K",  "black", []]
+  ]
+}
